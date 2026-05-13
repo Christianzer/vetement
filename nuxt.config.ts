@@ -6,6 +6,7 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
     '@nuxtjs/google-fonts',
     '@pinia/nuxt',
+    '@vite-pwa/nuxt',
   ],
   googleFonts: {
     families: {
@@ -35,8 +36,62 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'Découvrez les collections exclusives SB Luxury ®. Mode masculine premium — Style, Prestige & Authenticité.' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+        { name: 'apple-mobile-web-app-title', content: 'SB Luxury' },
+        { name: 'theme-color', content: '#0D1E3A' },
       ],
-      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', href: '/pwa-192.png' },
+      ],
+    },
+  },
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      name: 'SB Luxury',
+      short_name: 'SB Luxury',
+      description: 'Mode masculine premium — Style, Prestige & Authenticité',
+      theme_color: '#0D1E3A',
+      background_color: '#F5F7FA',
+      display: 'standalone',
+      orientation: 'portrait',
+      start_url: '/',
+      icons: [
+        { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+      ],
+    },
+    workbox: {
+      navigateFallback: '/',
+      globPatterns: ['**/*.{js,css,html,png,svg,ico,webp}'],
+      runtimeCaching: [
+        {
+          urlPattern: /^\/images\/.*/i,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'sb-product-images',
+            expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            cacheableResponse: { statuses: [0, 200] },
+          },
+        },
+        {
+          urlPattern: /^\/api\/products.*/i,
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'sb-api-products',
+            expiration: { maxEntries: 20, maxAgeSeconds: 60 * 5 },
+            cacheableResponse: { statuses: [0, 200] },
+          },
+        },
+      ],
+    },
+    devOptions: {
+      enabled: true,
+      type: 'module',
     },
   },
 })
