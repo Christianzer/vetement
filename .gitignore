@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build output
+.output/
+.nuxt/
+dist/
+
+# Environment variables — NE JAMAIS COMMITTER
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# SQLite database
+casual.db
+
+# Brainstorm sessions
+.superpowers/
+
+# Claude & AI tooling
+.claude/
+.claude1/
+CLAUDE.md
+*.claude.md
+
+# Documentation interne (specs, plans, charte)
+docs/superpowers/
+CHARTE_GRAPHIQUE.md
