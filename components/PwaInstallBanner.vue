@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import { X, Download, Smartphone } from 'lucide-vue-next'
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt(): Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
 const showBanner = ref(false)
 const isIos = ref(false)
-let deferredPrompt: any = null
+let deferredPrompt: BeforeInstallPromptEvent | null = null
 
 onMounted(() => {
   if (localStorage.getItem('pwa-dismissed')) return
   if (window.matchMedia('(display-mode: standalone)').matches) return
 
   const ua = navigator.userAgent.toLowerCase()
-  isIos.value = /iphone|ipad|ipod/.test(ua) && !(window as any).MSStream
+  isIos.value = /iphone|ipad|ipod/.test(ua) && !(window as any).MSStream && !/crios|fxios/.test(ua)
 
   if (isIos.value) {
     setTimeout(() => { showBanner.value = true }, 4000)
@@ -33,7 +38,10 @@ async function install() {
   if (!deferredPrompt) return
   deferredPrompt.prompt()
   const { outcome } = await deferredPrompt.userChoice
-  if (outcome === 'accepted') showBanner.value = false
+  if (outcome === 'accepted') {
+    showBanner.value = false
+    localStorage.setItem('pwa-dismissed', '1')
+  }
   deferredPrompt = null
 }
 
