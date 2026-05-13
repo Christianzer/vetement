@@ -43,7 +43,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0D1E3A' },
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', href: '/pwa-192.png' },
         { rel: 'apple-touch-icon', href: '/pwa-192.png' },
       ],
     },
@@ -62,11 +62,13 @@ export default defineNuxtConfig({
       icons: [
         { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
         { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
-        { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+        { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
     },
     workbox: {
       navigateFallback: '/',
+      navigateFallbackDenylist: [/^\/admin/],
       globPatterns: ['**/*.{js,css,html,png,svg,ico,webp}'],
       runtimeCaching: [
         {

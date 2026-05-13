@@ -24,7 +24,9 @@ Thumbs.db
 .idea/
 
 # SQLite database
-casual.db
+*.db
+*.db-shm
+*.db-wal
 
 # Brainstorm sessions
 .superpowers/
